@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, Space_Mono, Dancing_Script } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Grain } from "@/components/Grain";
@@ -26,10 +27,13 @@ const mono = Space_Mono({
   display: "swap",
 });
 
-const script = Dancing_Script({
+// Self-hosted: Google Fonts serves Dancing Script to Turbopack via
+// /l/font?kit=... URLs that next/font/google can't resolve, breaking the build.
+// Variable font (latin subset), covers weights 400-700.
+const script = localFont({
+  src: "./fonts/DancingScript-Variable.woff2",
   variable: "--font-script",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
