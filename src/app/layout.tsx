@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, Instrument_Sans, Space_Mono, Dancing_Script } from
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Grain } from "@/components/Grain";
-import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -67,7 +66,6 @@ export default function RootLayout({
         <ScrollProgress />
         <SmoothScroll>{children}</SmoothScroll>
         <Grain />
-        <Cursor />
         <Analytics />
       </body>
     </html>

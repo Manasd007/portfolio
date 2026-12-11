@@ -45,7 +45,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
       style={{ "--accent": p.accent } as CSSProperties}
     >
       <div className="shell flex items-center justify-between border-b-2 border-[color:var(--fg)] py-5">
-        <Link href="/#work" data-cursor="Back" className="mono-label hover:text-[color:var(--fg)]">
+        <Link href="/#work" className="mono-label hover:text-[color:var(--fg)]">
           ← Index
         </Link>
         <span className="mono-label">{p.index} / 04</span>
@@ -181,7 +181,6 @@ export function CaseStudy({ project: p }: { project: Project }) {
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="Open"
                 className="inline-block font-display text-[clamp(1rem,2vw,1.3rem)] font-semibold uppercase tracking-[-0.01em] underline decoration-[color:var(--fg)] decoration-2 underline-offset-8 transition-colors hover:decoration-[color:var(--accent)]"
               >
                 {l.label} ↗
@@ -340,7 +339,6 @@ function NextLink({ next }: { next: Project }) {
   return (
     <Link
       href={`/work/${next.slug}`}
-      data-cursor="Next"
       onMouseEnter={enter}
       onMouseLeave={leave}
       className="group relative block overflow-hidden border-t-2 border-[color:var(--fg)]"
@@ -391,7 +389,6 @@ function Meta({
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="Open"
                 className="underline decoration-[color:var(--line)] underline-offset-4 hover:decoration-[color:var(--accent)]"
               >
                 {l.label}

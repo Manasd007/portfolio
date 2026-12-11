@@ -214,7 +214,6 @@ function ProjectRow({ project: p }: { project: (typeof projects)[number] }) {
       />
       <Link
         href={`/work/${p.slug}`}
-        data-cursor="Open"
         onMouseEnter={enter}
         onMouseLeave={leave}
         className="relative z-10 block transition-colors duration-300 group-hover:text-[var(--slam-fg)]"

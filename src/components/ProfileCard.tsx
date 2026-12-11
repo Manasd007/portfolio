@@ -158,7 +158,6 @@ export function ProfileCard({
             <button
               type="button"
               className="pc-contact"
-              data-cursor="Email"
               onClick={onContactClick}
             >
               {contactText}

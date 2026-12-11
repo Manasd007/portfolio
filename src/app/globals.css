@@ -69,19 +69,6 @@ body {
   line-height: 1.55;
   letter-spacing: -0.01em;
   overflow-x: hidden;
-  cursor: none; /* custom cursor takes over on fine pointers */
-}
-
-/* Restore native cursor where custom cursor won't run */
-@media (hover: none), (pointer: coarse) {
-  body {
-    cursor: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  body {
-    cursor: auto;
-  }
 }
 
 ::selection {
@@ -160,9 +147,6 @@ a {
   will-change: transform;
   animation: marquee 26s linear infinite;
 }
-.marquee-track.is-reverse {
-  animation-direction: reverse;
-}
 .group:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -182,41 +166,36 @@ a {
    the screen's vertical centre; the accent fill itself is animated inline. Flip
    that row's whole ink to the readable colour so its name, tags and copy stay
    legible on top of the fill. Keyed on [data-active] alone, which is only ever
-   set on touch, so pointer devices are untouched and keep the real :hover. */
-#work li a,
-#work li a * {
-  transition: color 0.3s var(--ease-in-out-quart),
-    border-color 0.3s var(--ease-in-out-quart);
-}
-#work li[data-active] a,
-#work li[data-active] a * {
-  color: var(--slam-fg);
-  border-color: var(--slam-fg);
+   set on touch, so pointer devices are untouched and keep the real :hover.
+   Only the link itself transitions; descendants inherit its animated colour.
+   Transitioning every descendant fired ~125 transitions per row mid-scroll. */
+@media (hover: none) {
+  #work li a {
+    transition: color 0.3s var(--ease-in-out-quart);
+  }
+  #work li a * {
+    transition: none;
+  }
+  #work li[data-active] a {
+    color: var(--slam-fg);
+  }
+  #work li[data-active] a * {
+    color: inherit;
+    border-color: currentColor;
+  }
 }
 
 /* ---------- Film grain overlay ---------- */
+/* Static and unblended on purpose: an animated, mix-blend-mode layer over the
+   whole page forced a full-page blend every frame and made scrolling janky. */
 .grain {
   position: fixed;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
+  inset: 0;
   pointer-events: none;
   z-index: 9998;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
   background-image: var(--grain-img);
   background-size: 180px 180px;
-  animation: grain-shift 0.6s steps(2) infinite;
-}
-@keyframes grain-shift {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-4%, 3%); }
-  50% { transform: translate(3%, -5%); }
-  75% { transform: translate(-3%, 2%); }
-  100% { transform: translate(2%, -2%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .grain { animation: none; }
 }
 
 /* ---------- Scroll progress bar (top edge) ---------- */

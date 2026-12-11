@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo, useEffect } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -202,13 +202,32 @@ function Plane() {
 }
 
 export default function HeroCanvas() {
+  const wrap = useRef<HTMLDivElement>(null);
+  // Only render while the hero is on screen; otherwise the shader keeps
+  // drawing every frame and competes with scrolling further down the page.
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      gl={{ antialias: false, powerPreference: "high-performance" }}
-      style={{ position: "absolute", inset: 0 }}
-    >
-      <Plane />
-    </Canvas>
+    <div ref={wrap} style={{ position: "absolute", inset: 0 }}>
+      <Canvas
+        frameloop={visible ? "always" : "never"}
+        dpr={[1, 1.5]}
+        // Don't re-measure the canvas on every scroll event; nothing here needs
+        // its page offset (pointer tracking uses a window listener instead).
+        resize={{ scroll: false }}
+        gl={{ antialias: false, powerPreference: "high-performance" }}
+        style={{ position: "absolute", inset: 0 }}
+      >
+        <Plane />
+      </Canvas>
+    </div>
   );
 }

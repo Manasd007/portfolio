@@ -25,7 +25,6 @@ export function Contact() {
           <Magnetic strength={0.3}>
             <a
               href={`mailto:${site.email}`}
-              data-cursor="Email"
               className="inline-block font-display text-[clamp(1.1rem,2.4vw,1.8rem)] font-semibold tracking-[-0.02em] underline decoration-[color:var(--line)] decoration-1 underline-offset-8 transition-colors hover:decoration-[color:var(--accent)]"
             >
               {site.email}
@@ -40,13 +39,13 @@ export function Contact() {
             { label: "GitHub", href: site.github },
             { label: "LinkedIn", href: site.linkedin },
             { label: "Résumé", href: site.resume },
+            { label: "Talk to me", href: site.voiceBot },
           ].map((l) => (
             <a
               key={l.label}
               href={l.href}
               target="_blank"
               rel="noreferrer"
-              data-cursor="Open"
               className="mono-label link-wipe transition-colors hover:text-[color:var(--fg)]"
             >
               {l.label} ↗

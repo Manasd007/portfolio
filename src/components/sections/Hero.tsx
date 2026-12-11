@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { Magnetic } from "@/components/Magnetic";
 import { SectionLabel } from "@/components/SectionLabel";
+import { site } from "@/data/site";
 
 const HeroCanvas = dynamic(() => import("@/components/webgl/HeroCanvas"), {
   ssr: false,
@@ -62,8 +63,19 @@ export function Hero() {
         >
           SDE / AI Engineer
         </span>
-        <span className="mono-label fade-up" style={{ animationDelay: "0.3s" }}>
-          © 2026
+        <span
+          className="mono-label fade-up flex items-center gap-6"
+          style={{ animationDelay: "0.3s" }}
+        >
+          <a
+            href={site.voiceBot}
+            target="_blank"
+            rel="noreferrer"
+            className="link-wipe transition-colors hover:text-[color:var(--fg)]"
+          >
+            Talk to me ↗
+          </a>
+          <span className="hidden sm:inline">© 2026</span>
         </span>
       </header>
 
@@ -106,7 +118,6 @@ export function Hero() {
             <Magnetic strength={0.4}>
               <a
                 href="#work"
-                data-cursor="Scroll"
                 aria-label="View the work"
                 className="inline-flex h-11 w-11 items-center justify-center"
                 style={{ color: "var(--fg)" }}
