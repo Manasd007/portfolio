@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, Space_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, IBM_Plex_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { Grain } from "@/components/Grain";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Analytics } from "@vercel/analytics/next";
+import { site } from "@/data/site";
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",
@@ -14,9 +13,10 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
-const sans = Instrument_Sans({
+const sans = IBM_Plex_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -27,35 +27,28 @@ const mono = Space_Mono({
   display: "swap",
 });
 
-// Self-hosted: Google Fonts serves Dancing Script to Turbopack via
-// /l/font?kit=... URLs that next/font/google can't resolve, breaking the build.
-// Variable font (latin subset), covers weights 400-700.
-const script = localFont({
-  src: "./fonts/DancingScript-Variable.woff2",
-  variable: "--font-script",
-  weight: "400 700",
-  display: "swap",
-});
-
-const SITE = "https://manasdubey.dev";
+const title = `${site.name}, ${site.role}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
-  title: "Manas Dubey · SDE & AI Engineer",
-  description:
-    "SDE & AI Engineer. Selected work: Conduit (LLM gateway), Legally AI, FinSight, Waypoint.",
+  metadataBase: new URL(site.url),
+  title,
+  description: `${site.role}. Selected work: Conduit (LLM gateway), Legally AI, FinSight, Waypoint.`,
   openGraph: {
-    title: "Manas Dubey · SDE & AI Engineer",
-    description: "SDE & AI Engineer.",
-    url: SITE,
-    siteName: "Manas Dubey",
+    title,
+    description: `${site.role}.`,
+    url: site.url,
+    siteName: site.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manas Dubey · SDE & AI Engineer",
-    description: "SDE & AI Engineer.",
+    title,
+    description: `${site.role}.`,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#12100e",
 };
 
 export default function RootLayout({
@@ -64,12 +57,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${script.variable} h-full`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
     >
       <body className="min-h-full">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <ScrollProgress />
         <SmoothScroll>{children}</SmoothScroll>
-        <Grain />
         <Analytics />
       </body>
     </html>

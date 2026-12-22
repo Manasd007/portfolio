@@ -1,20 +1,13 @@
-/**
- * Single source of truth for project content. Sourced from Manas's résumé and the
- * real GitHub repos (see idea.md). Metrics are quoted from the résumé; do not invent.
- */
-
 export type Project = {
   slug: string;
-  index: string; // "01".."04"
   name: string;
   tagline: string;
   role: string;
   year: string;
   category: "Infrastructure" | "Applied AI" | "AI Full-Stack" | "Product / SaaS";
-  accent: string; // per-project accent for panel theming
-  shot?: string; // single screenshot; placeholder shown when unset
-  slides?: string[]; // demo screenshots shown as an auto-playing slideshow (used instead of shot)
-  award?: { amount: string; label: string; from: string }; // funding / recognition, crowned
+  accent: string;
+  slides?: string[];
+  award?: { amount: string; label: string; from: string };
   summary: string;
   problem: string;
   hardParts: { title: string; body: string }[];
@@ -25,7 +18,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "conduit",
-    index: "01",
     name: "Conduit",
     tagline: "Drop-in, OpenAI-compatible LLM gateway. 80% cheaper, 99% faster on cache hits.",
     role: "Design & build (solo)",
@@ -58,9 +50,8 @@ export const projects: Project[] = [
   },
   {
     slug: "legally-ai",
-    index: "02",
     name: "Legally AI",
-    tagline: "Voice-enabled legal assistant for Indian law, built on Supreme Court case law.",
+    tagline: "Legal research for Indian law, with every answer checked against the Supreme Court judgments it cites.",
     role: "Design & build (solo)",
     year: "2026",
     category: "Applied AI",
@@ -72,28 +63,28 @@ export const projects: Project[] = [
       "/shots/legally-ai-4.jpg",
     ],
     award: { amount: "₹12,00,000", label: "Seed funding", from: "E-Cell" },
-    summary: "Legal research over 1,991 Supreme Court judgments. Won ₹12,00,000+ in seed funding.",
+    summary: "Case assessment, cited research and a statute finder over 2,000 Supreme Court judgments. Won ₹12,00,000+ in seed funding.",
     problem:
-      "Legal research means searching thousands of judgments for the ones that are on point. Legally AI does it over 1,991 Supreme Court cases, in text and in voice.",
+      "AI legal tools invent case law, and an answer you can't check is no use to a lawyer. Legally AI grounds every conclusion in 2,000 Supreme Court of India judgments from 2015 to 2024, and shows next to each answer whether it held up against its sources.",
     hardParts: [
       {
-        title: "Multi-stage RAG retrieval",
-        body: "A multi-stage RAG pipeline (query reformulation → vector search → citation verification) over 88,988 passages from 1,991 Supreme Court judgments, with source-linked citations on every answer.",
+        title: "Hybrid retrieval with reranking",
+        body: "88,988 passages, tagged as facts, issues, ratio or holding, are searched two ways: by meaning with InLegalBERT embeddings in FAISS, and by keyword with BM25. The two rankings are fused, then a cross-encoder reranks the shortlist.",
       },
       {
-        title: "Sub-second voice paralegal",
-        body: "Real-time Hindi, English, and Hinglish voice: WebRTC and Deepgram STT → Groq Llama 3.3 70B → TTS at under 800 ms P50, with interruptible turns and cited summaries.",
+        title: "A second check on every answer",
+        body: "Each cited judgment is matched to the passage it was retrieved from before the answer is shown. Answers are marked Verified, Partially verified or Sources only, and when the check can't run, the analysis is withheld and only the judgments appear.",
       },
       {
-        title: "A reasoning layer",
-        body: "Precedent retrieval, InLegalBERT classification, and grounded inference return confidence scores backed by source-linked evidence.",
+        title: "An outlook that admits doubt",
+        body: "Case assessment blends three signals: a similarity-weighted vote over how comparable cases were decided, InLegalBERT fine-tuned on 10.9k labelled PredEx judgments, and a grounded model pass that may abstain. Confidence is set by how far the three agree.",
       },
       {
-        title: "Reads any legal document",
-        body: "PDF, DOCX, and OCR ingestion for clause extraction, document chat, and statute identification.",
+        title: "Documents and voice in one matter",
+        body: "Notices, orders and contracts, scanned Hindi pages included, go through OCR into a chronology of dates, parties and issues. A streaming voice mode answers in Hindi, English or Hinglish within an 800 ms P50 budget and files a cited summary back into the same matter.",
       },
     ],
-    stack: ["Next.js", "FastAPI", "TypeScript", "FAISS", "InLegalBERT", "Groq Llama 3.3", "Deepgram", "Docker"],
+    stack: ["Next.js", "FastAPI", "TypeScript", "InLegalBERT", "FAISS", "BM25", "LiteLLM", "Groq", "Supabase", "Deepgram"],
     links: [
       { label: "Live", href: "https://thelegally-ai.vercel.app/" },
       { label: "GitHub", href: "https://github.com/Manasd007/legallyai" },
@@ -101,9 +92,8 @@ export const projects: Project[] = [
   },
   {
     slug: "finsight-copilot",
-    index: "03",
     name: "FinSight",
-    tagline: "Financial-analysis copilot. RAG over SEC 10-K / 10-Q filings.",
+    tagline: "Financial research on Indian and US companies, with every figure checked against the filing it came from.",
     role: "Full-stack build",
     year: "2025",
     category: "AI Full-Stack",
@@ -114,28 +104,28 @@ export const projects: Project[] = [
       "/shots/finsight-3.jpg",
       "/shots/finsight-4.jpg",
     ],
-    summary: "A copilot that answers questions from SEC 10-K and 10-Q filings.",
+    summary: "Answers questions about 100 companies, the Nifty 50 and US large caps, and traces each figure to an NSE or SEC filing.",
     problem:
-      "Financial research means digging through dense 10-K and 10-Q filings for a single number. FinSight retrieves it and shows the passage it came from.",
+      "A language model will state a revenue figure with full confidence and still get it wrong. FinSight fetches its numbers from company filings, checks the finished answer against what it fetched, and flags any figure it can't match.",
     hardParts: [
       {
-        title: "RAG over filings",
-        body: "Retrieval over 10-K and 10-Q filings, so each answer points back to the passage it came from.",
+        title: "Every figure gets checked",
+        body: "The agent keeps every tool result. Once an answer is written, each number in it is compared with that evidence, allowing 1.5% for rounding and converting between millions, billions, lakh and crore. Growth rates and margins have to follow from the fetched numbers too.",
       },
       {
-        title: "A real retrieval stack",
-        body: "FAISS over Sentence-Transformers (all-MiniLM-L6-v2) embeddings, with a Cross-Encoder reranker (qnli-distilroberta-base) sharpening context before generation.",
+        title: "Two markets, two rulebooks",
+        body: "US figures come from SEC XBRL data, Indian ones from the XBRL files behind NSE results, with separate formats for industrial companies, banks and insurers. Indian accounts don't report gross margin, so FinSight uses net and pre-tax margin there.",
       },
       {
-        title: "Model-flexible, cleanly split",
-        body: "Local LLaMA-2-7B with a Gemini 1.5 Flash fallback. FastAPI and LangChain backend, React, TypeScript, and Vite frontend.",
+        title: "Search that stays on one company",
+        body: "208k filing passages sit in Postgres with pgvector. Its index finds the nearest matches across every company before it filters, so asking about one could return almost nothing. A wider candidate pool and iterative scans fix that.",
       },
       {
-        title: "Cited, and comparable",
-        body: "Answers link back to the passage they came from, and the pipeline runs side-by-side comparisons across companies from the same filings.",
+        title: "Redlines between filings",
+        body: "Two 10-Ks are compared sentence by sentence within each section, so new risk language and quiet deletions stand out. Indian annual reports are compared by meaning instead, and a model can explain which edits matter.",
       },
     ],
-    stack: ["FastAPI", "LangChain", "FAISS", "React", "TypeScript", "Vite", "Sentence-Transformers", "LLaMA-2 / Gemini"],
+    stack: ["FastAPI", "OpenAI", "PostgreSQL", "pgvector", "Sentence-Transformers", "XBRL", "React", "TypeScript", "Vite", "Convex"],
     links: [
       { label: "Live", href: "https://finsight-ai-dev.vercel.app/" },
       { label: "GitHub", href: "https://github.com/Manasd007/Finsight" },
@@ -143,7 +133,6 @@ export const projects: Project[] = [
   },
   {
     slug: "waypoint",
-    index: "04",
     name: "Waypoint",
     tagline: "AI travel-planning platform. Prompt to itinerary, shipped end-to-end.",
     role: "Full-stack build",

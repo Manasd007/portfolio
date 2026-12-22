@@ -1,8 +1,3 @@
-/**
- * Pick ink or paper text for maximum contrast on a solid accent fill.
- * Uses WCAG relative luminance; crossover (~0.17) sits between our
- * --ink (#12100e) and --paper (#ece9e2) tokens.
- */
 export function readableOn(hex: string): string {
   const c = hex.replace("#", "");
   const toLin = (v: number) =>

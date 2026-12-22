@@ -1,24 +1,17 @@
-/**
- * Work experience. Sourced verbatim from Manas's résumé. Metrics are quoted, not invented.
- */
-
-/** A headline number worth counting up. Every value is quoted from `points`. */
 export type Metric = {
-  value: number; // count-up target
-  from?: number; // count-up start (default 0)
+  value: number;
   prefix?: string;
   suffix?: string;
   label: string;
-  sub?: string; // small supporting caption
-  accent?: boolean; // color the number to flag the standout growth stat
+  sub?: string;
+  accent?: boolean;
 };
 
-/** A punchy lead + a plain-English explanation. Not résumé prose. */
 export type ExperiencePoint = { lead: string; body: string };
 
 export type Experience = {
   company: string;
-  focus: string; // parenthetical context on the résumé
+  focus: string;
   role: string;
   location: string;
   period: string;
@@ -36,10 +29,10 @@ export const experience: Experience[] = [
     period: "Since Aug 2025",
     current: true,
     metrics: [
-      { value: 17, from: 1, prefix: "~", suffix: "×", label: "Dataset growth", sub: "54 → 962 records", accent: true },
-      { value: 908, label: "Machine records", sub: "in the RAG knowledge base" },
+      { value: 962, label: "Dataset records", sub: "Up from 54", accent: true },
+      { value: 908, label: "Machine records", sub: "In the RAG knowledge base" },
       { value: 4, label: "Manufacturing sectors" },
-      { value: 3, label: "Enterprise evaluators", sub: "OLA · Ather · Siemens" },
+      { value: 3, label: "Enterprise evaluators", sub: "OLA, Ather and Siemens" },
     ],
     points: [
       {

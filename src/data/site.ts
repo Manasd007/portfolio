@@ -1,6 +1,8 @@
 export const site = {
   name: "Manas Dubey",
   role: "SDE & AI Engineer",
+  handle: "@Manasd007",
+  url: "https://portfolio-manasdubey.vercel.app",
   email: "manas.dubey007@gmail.com",
   github: "https://github.com/Manasd007",
   linkedin: "https://www.linkedin.com/in/manasdubey0007/",
@@ -8,7 +10,6 @@ export const site = {
   voiceBot: "https://manas-vc.vercel.app",
 };
 
-// Mirrors the résumé's skills section.
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "Languages",

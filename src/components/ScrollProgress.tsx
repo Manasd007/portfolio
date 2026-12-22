@@ -2,10 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * Thin accent bar pinned to the top edge, scaling with scroll depth. Reads the
- * document scroll position (Lenis drives native scroll), rAF-throttled.
- */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
 

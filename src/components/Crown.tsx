@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 
-/** Minimal filled crown, jeweled tips. Inherits color via currentColor. */
 export function Crown({
   className,
   style,

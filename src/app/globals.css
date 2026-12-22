@@ -1,15 +1,11 @@
 @import "tailwindcss";
 
-/* ============================================================
-   Design tokens (see design.md). Warm ink base, one accent.
-   ============================================================ */
 :root {
   --paper: #ece9e2;
   --ink: #12100e;
   --ink-soft: #2a2723;
-  --ink-800: #1a1815;
-  --accent: #e4572e; /* burnt orange, signature */
-  --accent-2: #1b4965; /* deep petrol, sparingly */
+  --accent: #e4572e;
+  --accent-2: #1b4965;
 
   --bg: var(--ink);
   --fg: var(--paper);
@@ -19,7 +15,7 @@
   --gutter: clamp(1.25rem, 5vw, 6rem);
   --maxw: 1600px;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
@@ -46,10 +42,9 @@
 html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: clip; /* safety net: never let stray overflow widen the layout viewport */
+  overflow-x: clip;
 }
 
-/* Lenis is JS-driven; it sets this. Keep native smooth off. */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -81,36 +76,138 @@ a {
   text-decoration: none;
 }
 
-/* ---------- Type helpers ---------- */
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
-}
-.display-xl {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.88;
-  font-size: clamp(3rem, 9vw, 9.5rem);
-}
-.display-lg {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
-  font-size: clamp(2.25rem, 6vw, 5rem);
-}
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--muted);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* ---------- Layout helpers ---------- */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-fade {
+  animation: page-fade 0.35s ease-out both;
+}
+
+@layer components {
+  @keyframes mask-reveal {
+    from { clip-path: inset(0% 0% 100% 0%); }
+    to   { clip-path: inset(0% 0% 0% 0%); }
+  }
+  .mask-reveal {
+    animation: mask-reveal 0.75s var(--ease) backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mask-reveal { animation: page-fade 0.3s linear backwards; }
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+    font-size: clamp(3rem, 9vw, 9.5rem);
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    font-size: clamp(2.25rem, 6vw, 5rem);
+  }
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+
+  .press {
+    display: inline-block;
+    transition: transform 0.15s var(--ease);
+  }
+  .press:active {
+    transform: scale(0.95);
+  }
+
+  .tap {
+    position: relative;
+  }
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem 0;
+  }
+
+  @keyframes confirm-pulse {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.9); }
+    70% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+  }
+  .pulse {
+    animation: confirm-pulse 0.4s var(--ease);
+  }
+
+  .icon-swap {
+    display: inline-grid;
+  }
+  .icon-swap > * {
+    grid-area: 1 / 1;
+    transition: opacity 0.24s var(--ease), transform 0.24s var(--ease), filter 0.24s var(--ease);
+  }
+  .icon-swap > [data-hidden] {
+    opacity: 0;
+    transform: scale(0.55);
+    filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press:active { transform: none; }
+    .pulse { animation: none; }
+    .icon-swap > * { transition: opacity 0.2s linear; }
+    .icon-swap > [data-hidden] { transform: none; filter: none; }
+  }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+}
+
 .shell {
   width: 100%;
   max-width: var(--maxw);
@@ -118,87 +215,23 @@ a {
   padding-inline: var(--gutter);
 }
 
-/* ---------- Reveal primitives (JS toggles .is-in) ---------- */
-.reveal-line {
-  display: block;
-  overflow: hidden;
-}
-.reveal-line > * {
-  display: block;
-  transform: translateY(110%);
-  transition: transform 0.9s var(--ease-out-expo);
-}
-.reveal-line.is-in > * {
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-line > *,
-  .reveal-line.is-in > * {
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* ---------- Brutalist marquee (Selected Work) ---------- */
-.marquee-track {
-  display: inline-flex;
-  white-space: nowrap;
-  will-change: transform;
-  animation: marquee 26s linear infinite;
-}
-.group:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
-/* ---------- Selected Work: touch centre-highlight ---------- */
-/* Phones have no cursor, so a row's hover fill never fires. A JS observer
-   (gated to hover:none devices) toggles [data-active] on whichever row sits at
-   the screen's vertical centre; the accent fill itself is animated inline. Flip
-   that row's whole ink to the readable colour so its name, tags and copy stay
-   legible on top of the fill. Keyed on [data-active] alone, which is only ever
-   set on touch, so pointer devices are untouched and keep the real :hover.
-   Only the link itself transitions; descendants inherit its animated colour.
-   Transitioning every descendant fired ~125 transitions per row mid-scroll. */
-@media (hover: none) {
-  #work li a {
-    transition: color 0.3s var(--ease-in-out-quart);
-  }
-  #work li a * {
-    transition: none;
-  }
-  #work li[data-active] a {
-    color: var(--slam-fg);
-  }
-  #work li[data-active] a * {
-    color: inherit;
-    border-color: currentColor;
-  }
-}
-
-/* ---------- Film grain overlay ---------- */
-/* Static and unblended on purpose: an animated, mix-blend-mode layer over the
-   whole page forced a full-page blend every frame and made scrolling janky. */
-.grain {
-  position: fixed;
+.slam-fill {
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 9998;
-  opacity: 0.035;
-  background-image: var(--grain-img);
-  background-size: 180px 180px;
+  background: var(--slam-bg);
+  transform: translateY(101%);
+  transition: transform 0.4s var(--ease-in-out-quart);
+}
+@media (hover: hover) {
+  .group:hover > .slam-fill {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slam-fill { transition: none; }
 }
 
-/* ---------- Scroll progress bar (top edge) ---------- */
 .scroll-progress {
   position: fixed;
   inset: 0 0 auto 0;
@@ -211,49 +244,21 @@ a {
   will-change: transform;
 }
 
-/* ---------- Magnetic wrapper (JS sets transform) ---------- */
 .magnetic {
   display: inline-block;
-  transition: transform 0.5s var(--ease-out-expo);
+  transition: transform 0.5s var(--ease);
   will-change: transform;
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .magnetic { transition: none; }
 }
 
-/* ---------- On-load fade-up (staggered via inline delay) ---------- */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.fade-up {
-  opacity: 0;
-  animation: fade-up 0.85s var(--ease-out-expo) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade-up { opacity: 1; animation: none; }
-}
-
-/* ---------- Bobbing scroll cue ---------- */
-@keyframes cue-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(5px); }
-}
-.cue-arrow {
-  display: inline-block;
-  animation: cue-bob 1.7s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cue-arrow { animation: none; }
-}
-
-/* ---------- Wipe-in underline for text links ---------- */
 .link-wipe {
   background-image: linear-gradient(var(--accent), var(--accent));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
-  transition: background-size 0.4s var(--ease-out-expo);
+  transition: background-size 0.4s var(--ease);
 }
 .link-wipe:hover {
   background-size: 100% 1px;
@@ -262,31 +267,19 @@ a {
   .link-wipe { transition: none; }
 }
 
-/* ---------- Marquee skew wrapper (JS sets skewX from scroll velocity) ---------- */
-.marquee-skew {
-  will-change: transform;
+.hero-compile {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
 }
-
-/* ---------- Section eyebrow: ghost index numeral + quiet display label ---------- */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-.section-label__num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.3rem, 5vw, 3.4rem);
-  line-height: 0.78;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.3px color-mix(in srgb, var(--paper) 30%, transparent);
-}
-.section-label__text {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.82rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--muted);
+.hero-compile__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  font-family: var(--font-mono);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
 }
