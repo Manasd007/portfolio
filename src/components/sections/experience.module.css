@@ -1,0 +1,37 @@
+.section { padding-block: clamp(5.5rem, 13vh, 9rem) clamp(4rem, 10vh, 7rem); }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem clamp(2rem, 4vw, 5rem);
+  align-items: end;
+}
+.plate { margin-block: clamp(2.5rem, 7vh, 5rem) clamp(3rem, 7vh, 5rem); }
+.ticks { width: 100%; height: auto; fill: none; stroke-width: 2.6; }
+.added { stroke: var(--line); }
+.first { stroke: var(--line-2); stroke-width: 4; }
+.tall { display: none; }
+
+.caption { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 1.4rem; }
+.caption p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.before, .after { font-size: clamp(2.8rem, 5.4vw, 5rem); }
+.before { color: var(--line-2); }
+.after { color: var(--line); }
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem clamp(2rem, 6vw, 7rem);
+  margin-top: 2.75rem;
+}
+.points p { margin-top: 0.5rem; max-width: 36rem; }
+
+@media (max-width: 60rem) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 46rem) {
+  .points { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .wide { display: none; }
+  .tall { display: block; }
+  .caption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .caption p { display: grid; line-height: 1.25; align-content: start; }
+}

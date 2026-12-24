@@ -1,0 +1,10 @@
+.copy {
+  min-width: 10.5rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1.1rem 0.15rem;
+  border: 2px solid currentColor;
+  font-weight: 600;
+  transition: background-color 0.15s linear, color 0.15s linear;
+}
+.copy:hover, .copy[data-state="copied"] { background: var(--fg); color: var(--ground); }
+.copy:active { transform: translateY(1px); }

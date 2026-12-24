@@ -1,0 +1,16 @@
+/* Set at 12px and scaled down, so a browser's minimum font size can't blow it up. */
+.rule {
+  height: 4px;
+  overflow: hidden;
+  user-select: none;
+  contain: strict;
+  width: 100%;
+}
+.rule span {
+  display: block;
+  width: 400%;
+  font: 500 12px/16px var(--font-mono);
+  white-space: nowrap;
+  transform: scale(0.25);
+  transform-origin: 0 0;
+}

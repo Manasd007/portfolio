@@ -1,0 +1,36 @@
+.sheet { position: relative; isolation: isolate; overflow: hidden; }
+.plate { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; }
+.sheet[data-state="live"] .plate { opacity: 1; }
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  min-height: clamp(42rem, 100svh, 62rem);
+  padding-block: calc(var(--bar) + 1.5rem) 4rem;
+}
+/* The photo's own frame. The head fills most of it and the shirt runs off the bottom. */
+.figure {
+  position: absolute;
+  bottom: 0;
+  left: 31%;
+  height: 106%;
+  aspect-ratio: 896 / 1040;
+  transform: translateX(-48%);
+}
+.figure img { width: 100%; height: 100%; }
+:global(:root:not([data-lamp="uv"])) .figure img[data-light="uv"],
+:global(:root[data-lamp="uv"]) .figure img[data-light="day"] { display: none; }
+
+.words { grid-column: 2; }
+.words > p { margin-top: 1.25rem; max-width: 36rem; }
+.words > .note { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; margin-top: 2rem; font-size: var(--t-small); color: var(--soft); }
+.again { min-height: 2.75rem; color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .again { display: none; } }
+
+@media (max-width: 60rem) {
+  .grid { display: block; min-height: 0; padding-block: 0 3rem; }
+  .figure { position: relative; bottom: auto; left: 50%; width: min(145vw, 48rem); height: auto; margin-top: -1.5rem; }
+  .words { margin-top: -2.5rem; }
+}

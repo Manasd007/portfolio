@@ -1,55 +1,50 @@
-import { site } from "@/data/site";
-import { Magnetic } from "@/components/Magnetic";
-import { SectionLabel } from "@/components/SectionLabel";
 import { CopyEmail } from "@/components/CopyEmail";
+import { Engraved } from "@/components/engraving/Engraved";
+import { Microprint } from "@/components/engraving/Microprint";
+import { site } from "@/data/site";
+import css from "./contact.module.css";
 
 const LINKS = [
-  { label: "GitHub", href: site.github },
-  { label: "LinkedIn", href: site.linkedin },
-  { label: "Résumé", href: site.resume },
-  { label: "Talk to me", href: site.voiceBot },
+  { label: "Voice bot", href: site.voiceBot, about: "Interview me by voice, in English or Hindi. It answers the way I would." },
+  { label: "Résumé", href: site.resume, about: "PDF" },
+  { label: "LinkedIn", href: site.linkedin, about: "manasdubey0007" },
+  { label: "GitHub", href: site.github, about: "Manasd007" },
 ];
 
 export function Contact() {
   return (
-    <section
-      id="contact"
-      className="shell relative flex min-h-[80svh] flex-col justify-between py-[10vh]"
-      aria-label="Contact"
-    >
-      <SectionLabel>Contact</SectionLabel>
-
-      <div className="py-[8vh]">
-        <h2 className="display-xl">Got an idea worth shipping?</h2>
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <Magnetic strength={0.3}>
-            <a
-              href={`mailto:${site.email}`}
-              className="press tap font-display text-[clamp(1.1rem,2.4vw,1.8rem)] font-semibold tracking-[-0.02em] underline decoration-[color:var(--line)] decoration-1 underline-offset-8 transition-colors hover:decoration-[color:var(--accent)]"
-            >
-              {site.email}
-            </a>
-          </Magnetic>
+    <Engraved id="contact" tone="ink" className={css.section} label="Contact">
+      <div className="shell">
+        <h2 className={`${css.title} wide-title`}>
+          <span data-clear>Let&rsquo;s talk.</span>
+        </h2>
+        <p data-clear className={`${css.ask} head-2`}>
+          Hiring, or curious about something here? Send me an email.
+        </p>
+        <p data-clear className={css.mail}>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
           <CopyEmail email={site.email} />
-        </div>
-      </div>
+        </p>
 
-      <footer className="flex flex-col gap-6 border-t border-[color:var(--line)] pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-8 gap-y-6">
+        <ul data-clear className={css.links}>
           {LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mono-label link-wipe press tap transition-colors hover:text-[color:var(--fg)]"
-            >
-              {l.label}
-            </a>
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noreferrer">
+                <span className="head-2">{l.label}</span>
+                <span className="soft">{l.about}</span>
+              </a>
+            </li>
           ))}
-        </nav>
-        <p className="mono-label">© 2026 {site.name}. Designed and built by me.</p>
-      </footer>
-    </section>
+        </ul>
+
+        <footer data-clear className={css.foot}>
+          <Microprint from={3000} />
+          <p className="small">
+            © 2026 {site.name}. Designed and built by me.
+          </p>
+          <p className="small soft">Zoom in on the thin lines between sections. They&rsquo;re Conduit&rsquo;s source code.</p>
+        </footer>
+      </div>
+    </Engraved>
   );
 }

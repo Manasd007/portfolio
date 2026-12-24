@@ -1,35 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Engraved } from "@/components/engraving/Engraved";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `Page not found, ${site.name}`,
 };
 
-const linkClass =
-  "press tap font-display text-[clamp(1rem,2vw,1.3rem)] font-semibold tracking-[-0.01em] underline decoration-[color:var(--fg)] decoration-2 underline-offset-8 transition-colors hover:decoration-[color:var(--accent)]";
-
 export default function NotFound() {
   return (
-    <main id="main" className="shell flex min-h-[100svh] flex-col justify-between py-7">
-      <Link href="/" className="mono-label press tap self-start text-[color:var(--fg)]">
-        {site.name}
-      </Link>
-      <div className="pb-[8vh]">
-        <h1 className="display-xl max-w-[12ch]">Nothing compiled here.</h1>
-        <p className="mt-8 max-w-[42ch] text-[color:var(--muted)]">
-          This address doesn&rsquo;t match any page on the site. The link may be old
-          or have a typo in it.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-8">
-          <Link href="/" className={linkClass}>
-            Go to the home page
-          </Link>
-          <Link href="/#work" className={linkClass}>
-            See the work
-          </Link>
+    <main id="main">
+      <Engraved
+        tone="paper"
+        lines={["404"]}
+        ems={2.18}
+        className="flex min-h-svh flex-col justify-between gap-12 pt-[calc(var(--bar)+4svh)] pb-[8svh] [--name-cap:62svh]"
+        label="Page not found"
+      >
+        <div className="shell">
+          <div data-clear className="max-w-xl">
+            <h1 className="head-1">There&rsquo;s no page here.</h1>
+            <p className="mt-4">
+              The link might be old, or the address might have a typo in it.
+            </p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/" className="press">
+                Go to the home page
+              </Link>
+              <Link href="/#work" className="link reach">
+                See my work
+              </Link>
+            </p>
+          </div>
         </div>
-      </div>
+      </Engraved>
     </main>
   );
 }
