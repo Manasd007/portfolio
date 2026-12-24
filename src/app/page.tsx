@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { Work } from "@/components/sections/Work";
+import { Intro } from "@/components/sections/Intro";
+import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Experience } from "@/components/sections/Experience";
-import { About } from "@/components/sections/About";
+import { AboutSkills } from "@/components/sections/AboutSkills";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
@@ -13,9 +14,10 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <Work />
+      <Intro />
+      <SelectedWork />
       <Experience />
-      <About />
+      <AboutSkills />
       <Contact />
     </main>
   );
