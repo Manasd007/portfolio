@@ -1,0 +1,33 @@
+.index { margin-top: 2.75rem; }
+.head { display: grid; gap: 1.1rem; }
+.places { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.places button {
+  min-height: 2.75rem;
+  padding: 0.3rem 1.1rem 0.15rem;
+  border: 2px solid var(--fg);
+  font-weight: 600;
+  transition: background-color 0.15s linear, color 0.15s linear;
+}
+.places button:hover { background: color-mix(in oklab, var(--fg) 12%, transparent); }
+.places button[aria-pressed="true"] { background: var(--fg); color: var(--ground); }
+.places button:active { transform: translateY(1px); }
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2.25rem clamp(1rem, 2.5vw, 3rem);
+  margin-top: 2.5rem;
+}
+.groups dt { margin-bottom: 0.6rem; color: var(--soft); }
+.groups dd {
+  font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+  font-weight: 650;
+  font-stretch: 108%;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  transition: opacity 0.2s linear;
+}
+.groups dd[data-out="true"] { opacity: 0.22; }
+
+@media (max-width: 70rem) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 46rem) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

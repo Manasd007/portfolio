@@ -1,49 +1,42 @@
-import { Magnetic } from "@/components/Magnetic";
-import { HeroCompile } from "@/components/HeroCompile";
+import { Engraved } from "@/components/engraving/Engraved";
+import { HeroCode } from "@/components/engraving/HeroCode";
+import { SectionLink } from "@/components/SectionLink";
 import { site } from "@/data/site";
+import css from "./hero.module.css";
 
 export function Hero() {
   return (
-    <section
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden"
-      aria-label="Introduction"
+    <Engraved
+      tone="paper"
+      lines={["Manas", "Dubey"]}
+      ems={4.07}
+      className={css.hero}
+      label="Introduction"
+      over={<HeroCode />}
     >
-      <HeroCompile />
-
-      <header className="shell relative z-10 flex items-center justify-between pt-7">
-        <span className="mono-label text-[color:var(--fg)]">{site.name}</span>
-        <span className="mono-label hidden sm:block">{site.role}</span>
-        <a
-          href={site.voiceBot}
-          target="_blank"
-          rel="noreferrer"
-          className="mono-label link-wipe press tap transition-colors hover:text-[color:var(--fg)]"
-        >
-          Talk to me
-        </a>
-      </header>
-
-      <div className="shell relative z-10 pb-[8vh]">
-        <h1 className="display-xl max-w-[16ch]">Curiosity, compiled.</h1>
-        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-[42ch] text-[color:var(--muted)]">
-            I&rsquo;m a software engineer who likes moving between domains. The
-            four projects below reach into legal, finance, and travel, each one
-            built on the LLM infrastructure and retrieval I work on underneath.
+      <div className={`${css.foot} shell`}>
+        <h1 data-clear className="head-1">
+          I build AI products end&nbsp;to&nbsp;end.
+        </h1>
+        <div data-clear className={css.words}>
+          <p>
+            I&rsquo;m a software and AI engineer, currently interning at NeoFab.AI and open to work. So far I&rsquo;ve
+            built an LLM gateway, a legal research assistant, a financial research tool and a travel planner. You can
+            try a piece of each one below.
           </p>
-          <div className="shrink-0 self-start">
-            <Magnetic strength={0.4}>
-              <a
-                href="#work"
-                aria-label="View the work"
-                className="press inline-flex h-11 w-11 items-center justify-center text-[color:var(--fg)]"
-              >
-                <span className="font-display text-4xl leading-none">↓</span>
-              </a>
-            </Magnetic>
-          </div>
+          <p className={css.actions}>
+            <SectionLink to="work" className="press">
+              See my work
+            </SectionLink>
+            <a href={site.resume} target="_blank" rel="noreferrer" className="link reach">
+              Résumé
+            </a>
+            <a href={`mailto:${site.email}`} className="link reach">
+              Email me
+            </a>
+          </p>
         </div>
       </div>
-    </section>
+    </Engraved>
   );
 }
