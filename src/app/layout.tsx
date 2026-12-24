@@ -1,69 +1,67 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans, Space_Mono } from "next/font/google";
+import { Anek_Latin, Sometype_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { ScrollProgress } from "@/components/ScrollProgress";
+import { Header } from "@/components/shell/Header";
+import { Thread } from "@/components/shell/Thread";
 import { Analytics } from "@vercel/analytics/next";
+import { LAMP_BOOT } from "@/lib/lamp";
+import { preview } from "@/lib/preview";
 import { site } from "@/data/site";
 
-const display = Bricolage_Grotesque({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+const anek = Anek_Latin({
+  variable: "--font-anek",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans({
-  variable: "--font-sans",
+const code = Sometype_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
-});
-
-const mono = Space_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
+  preload: false,
 });
 
 const title = `${site.name}, ${site.role}`;
+const images = [preview("home", `${site.name}, software and AI engineer`)];
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title,
-  description: `${site.role}. Selected work: Conduit (LLM gateway), Legally AI, FinSight, Waypoint.`,
+  description: site.description,
   openGraph: {
     title,
-    description: `${site.role}.`,
+    description: site.description,
     url: site.url,
     siteName: site.name,
     type: "website",
+    images,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: `${site.role}.`,
+    description: site.description,
+    images,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#12100e",
+  themeColor: "#dfe8df",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
-    >
-      <body className="min-h-full">
+    <html lang="en" className={`${anek.variable} ${code.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LAMP_BOOT }} />
+      </head>
+      <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <ScrollProgress />
+        <Header />
+        <Thread />
         <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
       </body>
