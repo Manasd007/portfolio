@@ -1,7 +1,3 @@
-/**
- * Reports the section showing at a given height of the window, so fixed parts of the
- * page can take the inks of whatever sheet is beneath them.
- */
 export function watchGround(at: () => number, onChange: (section: HTMLElement) => void) {
   let raf = 0;
   const match = () => {

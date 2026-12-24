@@ -1,9 +1,5 @@
 import css from "./rising.module.css";
 
-/**
- * Figures that grow from left to right, the way serial numbers are printed on
- * Indian banknotes so that a changed digit is easy to spot.
- */
 export function Rising({ children, className = "" }: { children: string; className?: string }) {
   const digits = [...children];
   const step = digits.length > 1 ? 0.42 / (digits.length - 1) : 0;

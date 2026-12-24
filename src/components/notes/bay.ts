@@ -1,7 +1,5 @@
-/** Osaka Bay, simplified by hand. Longitude, latitude. */
 type Ring = readonly (readonly [number, number])[];
 
-/** Rounds a hand-plotted line by cutting its corners a few times over. */
 export function soften(points: Ring, closed: boolean, passes = 3): Ring {
   let line = points;
   for (let n = 0; n < passes; n++) {

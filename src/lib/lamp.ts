@@ -1,4 +1,4 @@
-export const LAMP_KEY = "lamp";
+const LAMP_KEY = "lamp";
 
 const root = () => document.documentElement;
 
@@ -18,5 +18,4 @@ export function watchLamp(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-/** Runs before first paint, so a returning visitor never sees the other light flash by. */
 export const LAMP_BOOT = `document.documentElement.classList.add("js");try{if(localStorage.getItem("${LAMP_KEY}")==="uv")document.documentElement.dataset.lamp="uv"}catch{}`;

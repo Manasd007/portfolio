@@ -6,24 +6,17 @@ export type Stage = {
   w: number;
   h: number;
   time: number;
-  /** Reads a colour token as it applies to this canvas, in the current light. */
   ink: (token: string) => string;
 };
 
 type Options = {
-  /** Called before the first frame and whenever the canvas changes size. */
   layout?: (stage: Stage) => void;
   draw: (stage: Stage, dt: number) => void;
-  /** Return true while something is moving. Otherwise the canvas only paints on redraw(). */
   moving?: () => boolean;
 };
 
 const MAX_DPR = 2;
 
-/**
- * A 2D canvas that keeps itself sharp, repaints when the light changes,
- * and does no work while it is off screen or the tab is hidden.
- */
 export function createStage(canvas: HTMLCanvasElement, { layout, draw, moving }: Options) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { redraw: () => {}, destroy: () => {} };

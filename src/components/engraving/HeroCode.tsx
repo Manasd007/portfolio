@@ -33,10 +33,6 @@ const noiseAt = (row: number, col: number, tick: number) => {
   return NOISE[Math.floor((n - Math.floor(n)) * NOISE.length)];
 };
 
-/**
- * What the UV lamp finds in the hero paper: Conduit's source, printed faintly,
- * which turns into its real Python bytecode wherever the lamp is held.
- */
 export function HeroCode() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -204,7 +200,6 @@ export function HeroCode() {
           if (!gone && !stage) stage = createStage(canvas, { layout, draw, moving: isLampOn });
         });
     };
-    // Nothing is loaded or drawn until the lamp is first switched on.
     if (isLampOn()) start();
     else {
       stopWatching = watchLamp(() => {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Engraved } from "@/components/engraving/Engraved";
+import { SectionLink } from "@/components/SectionLink";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,9 +28,9 @@ export default function NotFound() {
               <Link href="/" className="press">
                 Go to the home page
               </Link>
-              <Link href="/#work" className="link reach">
+              <SectionLink to="work" className="link reach">
                 See my work
-              </Link>
+              </SectionLink>
             </p>
           </div>
         </div>

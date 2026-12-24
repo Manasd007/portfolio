@@ -5,7 +5,6 @@ import { createStage, type Stage } from "@/lib/stage";
 import { AIRPORT_ISLAND, AWAJI, HONSHU, ROUTE, soften } from "./bay";
 import css from "./plan.module.css";
 
-/** Day one of a plan Waypoint generated for Osaka, in the shape its schema requires. */
 const PARTS = [
   {
     id: "morning",
@@ -73,7 +72,6 @@ export function DayPlan({ children }: { children?: React.ReactNode }) {
       baseFor = "";
     };
 
-    // Coastline the way engraved charts show it: the sea is ruled, and lines follow the shore.
     const printBase = ({ w, h, ink }: Stage) => {
       const dpr = canvas.width / w;
       base.width = canvas.width;
@@ -170,7 +168,6 @@ export function DayPlan({ children }: { children?: React.ReactNode }) {
       const small = w <= 960;
       const face = getComputedStyle(canvas);
       const names = `600 ${small ? 16 : 18}px ${face.fontFamily}`;
-      // The two numbers from the structured data beside it, now on the map.
       const figures = `500 ${small ? 14 : 15}px ${face.getPropertyValue("--font-mono-face")}`;
       ctx.textBaseline = "middle";
       PARTS.forEach((p, i) => {
@@ -185,7 +182,6 @@ export function DayPlan({ children }: { children?: React.ReactNode }) {
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        // On a narrow map there is no room beside the dots, so labels go above or below, inside the edges.
         ctx.font = names;
         const named = ctx.measureText(p.short).width;
         const left = i === 0 && !small;
@@ -195,7 +191,6 @@ export function DayPlan({ children }: { children?: React.ReactNode }) {
         const where = `${p.place.lat}, ${p.place.lng}`;
         const below = y + (i === 1 ? -22 : 22);
         if (here) {
-          // A blank patch behind the label, so a line of the sea can't be read as a dash.
           ctx.font = figures;
           const wide = ctx.measureText(where).width + 12;
           const start = left ? x : Math.min(x, w - 8 - wide + 6);

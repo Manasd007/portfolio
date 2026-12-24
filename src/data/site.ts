@@ -12,7 +12,6 @@ export const site = {
   voiceBot: "https://manas-vc.vercel.app",
 };
 
-/** Where a skill can be seen at work: a project slug, or "neofab" for the internship. */
 export type Proof = "conduit" | "legally-ai" | "finsight-copilot" | "waypoint" | "neofab";
 
 const C = "conduit";

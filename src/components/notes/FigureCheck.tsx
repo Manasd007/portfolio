@@ -4,10 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createStage } from "@/lib/stage";
 import css from "./figure.module.css";
 
-/** Reliance, FY2026, from FinSight's own example answer. Values in crore. */
 const FILED = 95754;
 const PRIOR = 81309;
-/** finsight/backend/verify.py: TOLERANCE = 0.015 */
 const TOLERANCE = 1.5;
 const REACH = 12;
 const PITCH = 9;
@@ -45,8 +43,6 @@ export function FigureCheck() {
         const mid = w / 2;
         const good = Math.abs(shown) <= TOLERANCE;
 
-        // The filing's ruling, then the answer's ruling over it. When the two figures agree the
-        // lines coincide. When they don't, the gaps fill in and show as bands.
         ctx.fillStyle = ink("--line");
         for (let x = mid % PITCH; x < w; x += PITCH) ctx.fillRect(x - PITCH / 4, 0, PITCH / 2, h);
         const pitch = PITCH * (1 + shown / 100);

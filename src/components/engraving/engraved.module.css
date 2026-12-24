@@ -30,7 +30,6 @@
 }
 .name span { display: block; }
 
-/* The canvas draws the letters. Without a script or WebGL they stay as solid type. */
 :global(.js) .sheet:not([data-engraved="no"]) .name { color: transparent; }
 :global(.js) .sheet:not([data-engraved="no"]) .name ::selection { color: transparent; background: color-mix(in oklab, var(--rose) 30%, transparent); }
 

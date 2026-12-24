@@ -20,7 +20,19 @@
   display: grid;
   place-items: center;
 }
-.canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: rotate; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .seal { view-timeline: --seal block; }
+    .canvas { --turn: 19deg; animation: turn linear both; animation-timeline: --seal; }
+    .canvas:nth-child(2) { --turn: -10.6deg; }
+    .canvas:nth-child(3) { --turn: 6.3deg; }
+  }
+}
+@keyframes turn {
+  from { rotate: calc(-1 * var(--turn)); }
+  to { rotate: var(--turn); }
+}
 .verdict {
   position: relative;
   max-width: 7.5ch;

@@ -10,7 +10,6 @@
   min-height: clamp(42rem, 100svh, 62rem);
   padding-block: calc(var(--bar) + 1.5rem) 4rem;
 }
-/* The photo's own frame. The head fills most of it and the shirt runs off the bottom. */
 .figure {
   position: absolute;
   bottom: 0;
@@ -25,8 +24,19 @@
 
 .words { grid-column: 2; }
 .words > p { margin-top: 1.25rem; max-width: 36rem; }
-.words > .note { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; margin-top: 2rem; font-size: var(--t-small); color: var(--soft); }
-.again { min-height: 2.75rem; color: var(--fg); }
+.again {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-top: 2rem;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  color: var(--fg);
+}
+.sheet:not([data-state="live"]) .again { visibility: hidden; }
+.again:hover { background: var(--fg); color: var(--ground); }
+.again svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; transition: rotate 0.7s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .again { display: none; } }
 
 @media (max-width: 60rem) {

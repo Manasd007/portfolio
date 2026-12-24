@@ -5,7 +5,6 @@ import { createStage } from "@/lib/stage";
 import { cutRing } from "@/components/engraving/rosette";
 import css from "./citation.module.css";
 
-/** The example shown on Legally AI's own site. */
 const QUESTION = "Can a workman be dismissed without an inquiry?";
 const SOURCES = [
   {
@@ -36,47 +35,40 @@ const RINGS = [
 const CURVES = 14;
 
 export function CitationCheck({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sealRef = useRef<HTMLDivElement>(null);
   const [found, setFound] = useState([true, true]);
   const target = useRef([1, 1]);
   const redraw = useRef(() => {});
   const verdict = VERDICTS[found.filter(Boolean).length];
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const held = [1, 1];
-
-    const stage = createStage(canvas, {
-      moving: () => held.some((v, i) => Math.abs(v - target.current[i]) > 0.002),
-      draw: ({ ctx, w, h, ink }, dt) => {
-        const box = canvas.getBoundingClientRect();
-        const turn = ((box.top + box.height / 2) / window.innerHeight - 0.5) * 0.5;
-        const R = Math.min(w, h) / 2 - 2;
-        ctx.translate(w / 2, h / 2);
-        ctx.lineWidth = 1.15;
-        for (let source = 0; source < 2; source++) {
-          const goal = target.current[source];
-          held[source] += (goal - held[source]) * (dt ? 1 - Math.exp(-dt * 7) : 1);
-          if (Math.abs(held[source] - goal) < 0.003) held[source] = goal;
-          const v = held[source];
-          if (v < 0.01) continue;
-          ctx.globalAlpha = v;
-          ctx.strokeStyle = ink(source ? "--line-2" : "--fg");
-          RINGS.forEach((ring, r) =>
-            cutRing(ctx, R, ring, { curves: CURVES, from: source, every: 2, turn: turn * (r % 2 ? -6 : 6), depth: v })
-          );
-        }
-        ctx.globalAlpha = 1;
-        ctx.translate(-w / 2, -h / 2);
-      },
+    const seal = sealRef.current;
+    if (!seal) return;
+    const stages = [...seal.querySelectorAll("canvas")].map((canvas, r) => {
+      const held = [...target.current];
+      return createStage(canvas, {
+        moving: () => held.some((v, i) => Math.abs(v - target.current[i]) > 0.002),
+        draw: ({ ctx, w, h, ink }, dt) => {
+          const radius = Math.min(w, h) / 2 - 2;
+          ctx.translate(w / 2, h / 2);
+          ctx.lineWidth = 1.15;
+          for (let source = 0; source < 2; source++) {
+            const goal = target.current[source];
+            held[source] += (goal - held[source]) * (dt ? 1 - Math.exp(-dt * 7) : 1);
+            if (Math.abs(held[source] - goal) < 0.003) held[source] = goal;
+            const depth = held[source];
+            if (depth < 0.01) continue;
+            ctx.globalAlpha = depth;
+            ctx.strokeStyle = ink(source ? "--line-2" : "--fg");
+            cutRing(ctx, radius, RINGS[r], { curves: CURVES, from: source, every: 2, depth });
+          }
+          ctx.globalAlpha = 1;
+          ctx.translate(-w / 2, -h / 2);
+        },
+      });
     });
-    redraw.current = stage.redraw;
-    window.addEventListener("scroll", stage.redraw, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", stage.redraw);
-      stage.destroy();
-    };
+    redraw.current = () => stages.forEach((stage) => stage.redraw());
+    return () => stages.forEach((stage) => stage.destroy());
   }, []);
 
   const flip = (i: number) => {
@@ -91,8 +83,10 @@ export function CitationCheck({ title, children }: { title: React.ReactNode; chi
   return (
     <figure className={css.figure}>
       <div className={css.title}>{title}</div>
-      <div className={css.seal}>
-        <canvas ref={canvasRef} className={css.canvas} aria-hidden />
+      <div ref={sealRef} className={css.seal}>
+        {RINGS.map((ring) => (
+          <canvas key={ring.petals} className={css.canvas} aria-hidden />
+        ))}
         <p className={css.verdict} role="status">
           {verdict.label}
         </p>

@@ -1,5 +1,6 @@
 import { Engraved } from "@/components/engraving/Engraved";
 import { HeroCode } from "@/components/engraving/HeroCode";
+import { SectionLink } from "@/components/SectionLink";
 import { site } from "@/data/site";
 import css from "./hero.module.css";
 
@@ -24,9 +25,9 @@ export function Hero() {
             try a piece of each one below.
           </p>
           <p className={css.actions}>
-            <a href="#work" className="press">
+            <SectionLink to="work" className="press">
               See my work
-            </a>
+            </SectionLink>
             <a href={site.resume} target="_blank" rel="noreferrer" className="link reach">
               Résumé
             </a>

@@ -6,7 +6,6 @@ const TEXT = heroSource
   .filter(Boolean)
   .join(" ");
 
-/** A rule that is really a line of Conduit's source, set too small to read without zooming. */
 export function Microprint({ from = 0, className = "" }: { from?: number; className?: string }) {
   return (
     <div className={`${css.rule} ${className}`} aria-hidden>

@@ -4,44 +4,75 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { prefersReducedMotion } from "@/lib/motion";
+import { goTo, sectionAt, setGlider, takeLanding } from "@/lib/sections";
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const page = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ lerp: 0.12, touchMultiplier: 1.5, autoRaf: true, anchors: true });
+    const lenis = new Lenis({ lerp: 0.12, touchMultiplier: 1.5, autoRaf: true });
     lenisRef.current = lenis;
+    setGlider(lenis);
     return () => {
       lenis.destroy();
       lenisRef.current = null;
+      setGlider(null);
     };
   }, []);
 
-  // Next.js places the page (top, #section, or where Back left it). Lenis only has to drop
-  // whatever glide was still running from the previous page.
   useEffect(() => {
+    const main = document.getElementById("main");
+    if (main === page.current) return;
+    page.current = main;
     lenisRef.current?.stop();
     lenisRef.current?.start();
+    const section = takeLanding();
+    if (section) goTo(section, false);
   }, [pathname]);
 
-  // Once the reader has moved on from #section, the address drops it. Otherwise coming Back
-  // to this page would jump to that section instead of where they left off.
+  useEffect(() => {
+    const old = sectionAt(`/${location.hash.slice(1)}`);
+    if (old) history.replaceState(null, "", `/${old}`);
+    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const section = old ?? (visit?.type === "navigate" ? sectionAt(location.pathname) : null);
+    if (!section) return;
+    goTo(section, false);
+    const landed = scrollY;
+    document.fonts.ready.then(() => {
+      if (Math.abs(scrollY - landed) < 2) goTo(section, false);
+    });
+  }, []);
+
+  useEffect(() => {
+    const skip = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.('a[href="#main"]')) return;
+      const main = document.getElementById("main");
+      if (!main) return;
+      e.preventDefault();
+      main.tabIndex = -1;
+      main.focus();
+    };
+    document.addEventListener("click", skip);
+    return () => document.removeEventListener("click", skip);
+  }, []);
+
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const settle = () => {
-      const target = location.hash && document.getElementById(location.hash.slice(1));
-      if (target && Math.abs(target.getBoundingClientRect().top) > innerHeight * 0.6) {
-        history.replaceState(history.state, "", location.pathname + location.search);
-      }
+      const section = sectionAt(location.pathname);
+      const target = section && document.getElementById(section);
+      if (!target) return;
+      const { top, bottom } = target.getBoundingClientRect();
+      if (top > innerHeight * 0.6 || bottom < innerHeight * 0.4) history.replaceState(null, "", "/");
     };
     const onScroll = () => {
       clearTimeout(timer);
       timer = setTimeout(settle, 180);
     };
     addEventListener("scroll", onScroll, { passive: true });
-    // A quick press can leave the page before the scroll has settled.
     addEventListener("pointerdown", settle, { capture: true, passive: true });
     addEventListener("keydown", settle, { capture: true, passive: true });
     return () => {

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { projects, type Project } from "@/data/projects";
+import { SectionLink } from "@/components/SectionLink";
 import { Engraved } from "@/components/engraving/Engraved";
 import { Microprint } from "@/components/engraving/Microprint";
 import { Rising } from "@/components/engraving/Rising";
@@ -23,7 +24,6 @@ const DEMOS: Record<string, { title: string; flush?: boolean }> = {
 export function CaseStudy({ project: p }: { project: Project }) {
   const next = projects[(projects.findIndex((x) => x.slug === p.slug) + 1) % projects.length];
   const demo = DEMOS[p.slug];
-  // The largest project, so it gets two more working pieces and its parts are spread out between them.
   const legally = p.slug === "legally-ai";
 
   const demoSection = (
@@ -187,8 +187,8 @@ export function CaseStudy({ project: p }: { project: Project }) {
       </ViewTransition>
 
       <nav aria-label="End of page" className={`${css.end} shell`}>
-        <Link href="/#work" className="link reach">All projects</Link>
-        <Link href="/#contact" className="link reach">Contact</Link>
+        <SectionLink to="work" className="link reach">All projects</SectionLink>
+        <SectionLink to="contact" className="link reach">Contact</SectionLink>
       </nav>
     </main>
   );

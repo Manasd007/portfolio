@@ -5,16 +5,13 @@ export type Project = {
   role: string;
   year: string;
   category: "Infrastructure" | "Applied AI" | "Full-stack AI" | "SaaS product";
-  /** The name as it is set on the title sheet, and the width of its longest line's ink in ems. */
   sheet: { lines: string[]; ems: number };
   slides?: { src: string; caption: string }[];
   award?: { amount: string; label: string; from: string };
   summary: string;
   problem: string;
-  /** What you can do with it. `shared` says what the ways in have in common. */
   uses?: { shared: string; items: { title: string; body: string }[] };
   hardParts: { title: string; body: string; links?: { label: string; href: string }[] }[];
-  /** Where it falls short. */
   limits?: string[];
   stack: string[];
   links: { label: string; href: string }[];
@@ -142,47 +139,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "finsight-copilot",
-    name: "FinSight",
-    tagline: "Ask about an Indian or US company and get an answer from its own filings.",
-    role: "Full-stack development",
-    year: "2025",
-    category: "Full-stack AI",
-    sheet: { lines: ["FinSight"], ems: 5.11 },
-    slides: [
-      { src: "/shots/finsight-1.jpg", caption: "The landing page" },
-      { src: "/shots/finsight-2.jpg", caption: "An answer about Reliance, with its three figures traced to the filing" },
-      { src: "/shots/finsight-3.jpg", caption: "How it gets from a question to an answer" },
-      { src: "/shots/finsight-4.jpg", caption: "Apple’s annual report, FY2024 against FY2025" },
-    ],
-    summary: "It covers 100 companies across the Nifty 50 and US large caps, and shows which NSE or SEC filing each figure came from.",
-    problem:
-      "Ask a language model for a company’s revenue and it will give you a number, right or wrong. FinSight looks the numbers up in company filings, then goes back over the finished answer and flags any figure that doesn’t match.",
-    hardParts: [
-      {
-        title: "Catching wrong numbers",
-        body: "Once an answer is written, each number in it is compared with the data the agent looked up. It allows 1.5% for rounding and converts between millions, billions, lakh and crore. Growth rates and margins are compared with the same data.",
-      },
-      {
-        title: "Indian and US filings",
-        body: "US figures come from SEC XBRL data. Indian ones come from the XBRL files behind NSE results, which use separate formats for industrial companies, banks and insurers. Indian accounts don’t report gross margin, so FinSight uses net and pre-tax margin for them.",
-      },
-      {
-        title: "Searching within one company",
-        body: "There are 208k filing passages in Postgres with pgvector. The index finds the nearest matches across all companies and filters afterwards, so a question about one company could come back almost empty. A wider candidate pool and iterative scans fixed that.",
-      },
-      {
-        title: "Seeing what changed between filings",
-        body: "Two 10-Ks are compared section by section and sentence by sentence, so new risk language and quiet deletions are easy to spot. Indian annual reports are compared by meaning instead, and a model can explain which changes matter.",
-      },
-    ],
-    stack: ["FastAPI", "OpenAI", "PostgreSQL", "pgvector", "Sentence-Transformers", "XBRL", "React", "TypeScript", "Vite", "Convex"],
-    links: [
-      { label: "Live", href: "https://finsight-ai-dev.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/Manasd007/Finsight" },
-    ],
-  },
-  {
     slug: "waypoint",
     name: "Waypoint",
     tagline: "Describe a trip and get a plan for each day, laid out on a map.",
@@ -221,6 +177,47 @@ export const projects: Project[] = [
     links: [
       { label: "Live", href: "https://waypointai.vercel.app/" },
       { label: "GitHub", href: "https://github.com/Manasd007/Waypoint-ai" },
+    ],
+  },
+  {
+    slug: "finsight-copilot",
+    name: "FinSight",
+    tagline: "Ask about an Indian or US company and get an answer from its own filings.",
+    role: "Full-stack development",
+    year: "2025",
+    category: "Full-stack AI",
+    sheet: { lines: ["FinSight"], ems: 5.11 },
+    slides: [
+      { src: "/shots/finsight-1.jpg", caption: "The landing page" },
+      { src: "/shots/finsight-2.jpg", caption: "An answer about Reliance, with its three figures traced to the filing" },
+      { src: "/shots/finsight-3.jpg", caption: "How it gets from a question to an answer" },
+      { src: "/shots/finsight-4.jpg", caption: "Apple’s annual report, FY2024 against FY2025" },
+    ],
+    summary: "It covers 100 companies across the Nifty 50 and US large caps, and shows which NSE or SEC filing each figure came from.",
+    problem:
+      "Ask a language model for a company’s revenue and it will give you a number, right or wrong. FinSight looks the numbers up in company filings, then goes back over the finished answer and flags any figure that doesn’t match.",
+    hardParts: [
+      {
+        title: "Catching wrong numbers",
+        body: "Once an answer is written, each number in it is compared with the data the agent looked up. It allows 1.5% for rounding and converts between millions, billions, lakh and crore. Growth rates and margins are compared with the same data.",
+      },
+      {
+        title: "Indian and US filings",
+        body: "US figures come from SEC XBRL data. Indian ones come from the XBRL files behind NSE results, which use separate formats for industrial companies, banks and insurers. Indian accounts don’t report gross margin, so FinSight uses net and pre-tax margin for them.",
+      },
+      {
+        title: "Searching within one company",
+        body: "There are 208k filing passages in Postgres with pgvector. The index finds the nearest matches across all companies and filters afterwards, so a question about one company could come back almost empty. A wider candidate pool and iterative scans fixed that.",
+      },
+      {
+        title: "Seeing what changed between filings",
+        body: "Two 10-Ks are compared section by section and sentence by sentence, so new risk language and quiet deletions are easy to spot. Indian annual reports are compared by meaning instead, and a model can explain which changes matter.",
+      },
+    ],
+    stack: ["FastAPI", "OpenAI", "PostgreSQL", "pgvector", "Sentence-Transformers", "XBRL", "React", "TypeScript", "Vite", "Convex"],
+    links: [
+      { label: "Live", href: "https://finsight-ai-dev.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/Manasd007/Finsight" },
     ],
   },
 ];

@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------ inks */
-
 :root {
   --paper: #dfe8df;
   --ink: #10211b;
@@ -45,7 +43,6 @@
   --line: var(--bottle);
   --line-2: var(--rose);
   --soft: color-mix(in oklab, var(--fg) 78%, var(--ground));
-  --hair: color-mix(in oklab, var(--fg) 26%, var(--ground));
   background-color: var(--ground);
   color: var(--fg);
 }
@@ -63,8 +60,6 @@
   [data-tone="waypoint"] { --ground: #101b41; --fg: #e8f0ff; --line: #74b4ff; --line-2: #ff8aa8; --iris-1: #74b4ff; --iris-2: #a5b8ff; --iris-3: #6fe6e0; }
   [data-tone="ink"] { --ground: #0c0a1f; --fg: #eeebff; --line: #6df2b0; --line-2: #ff6b8f; --iris-1: #ff6b8f; --iris-2: #ffe15e; --iris-3: #6df2b0; }
 }
-
-/* ------------------------------------------------------------------ base */
 
 @theme inline {
   --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
@@ -105,7 +100,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   outline-offset: 3px;
 }
 
-/* ------------------------------------------------------------ typography */
+[tabindex="-1"]:focus { outline: none; }
 
 .wide-title {
   font-size: var(--t-title);
@@ -141,8 +136,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .soft { color: var(--soft); }
 
 .shell { padding-inline: max(var(--gutter), calc((100vw - 105rem) / 2)); }
-
-/* --------------------------------------------------------------- actions */
 
 .link {
   text-decoration: underline;
@@ -186,8 +179,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .skip-link:focus-visible { transform: none; }
 
-/* ----------------------------------------------------------- transitions */
-
 ::view-transition { pointer-events: none; }
 
 :root[data-lamp-moving]::view-transition-old(root) { animation: none; }
@@ -210,8 +201,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   ::view-transition-old(*),
   ::view-transition-new(*) { animation-duration: 0.01ms !important; }
 }
-
-/* ----------------------------------------------------------------- print */
 
 @media print {
   :root { --paper: #fff; }

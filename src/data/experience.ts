@@ -1,4 +1,4 @@
-export type ExperiencePoint = { lead: string; body: string };
+type ExperiencePoint = { lead: string; body: string };
 
 export type Experience = {
   company: string;

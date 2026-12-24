@@ -1,12 +1,3 @@
-/**
- * Retakes the link preview images in public/og from the running site, so they always
- * match the real opening sheets. Start the site first, then:
- *
- *   npm run previews            uses http://localhost:3000
- *   npm run previews -- <url>   uses another address
- *
- * Needs Chrome. Set CHROME to its path if it isn't in the usual place.
- */
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -1,4 +1,3 @@
-/* Set at 12px and scaled down, so a browser's minimum font size can't blow it up. */
 .rule {
   height: 4px;
   overflow: hidden;

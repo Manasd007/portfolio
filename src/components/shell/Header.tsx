@@ -3,19 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { SectionLink } from "@/components/SectionLink";
+import type { Section } from "@/data/sections";
 import { site } from "@/data/site";
 import { watchGround } from "@/lib/ground";
+import { goToTop } from "@/lib/sections";
 import { Lamp } from "./Lamp";
 import css from "./shell.module.css";
 
-const PAGES = [
-  { label: "Work", href: "/#work", always: true },
-  { label: "Experience", href: "/#experience" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact", always: true },
+const PAGES: { label: string; to: Section; always?: boolean }[] = [
+  { label: "Work", to: "work", always: true },
+  { label: "Experience", to: "experience" },
+  { label: "About", to: "about" },
+  { label: "Contact", to: "contact", always: true },
 ];
 
-/** The bar is printed on whatever sheet is beneath it, so it takes that section's inks. */
 export function Header() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -35,15 +37,24 @@ export function Header() {
 
   return (
     <header ref={ref} data-tone="paper" className={`${css.bar} no-print`}>
-      <Link href="/" className={css.home} data-clear-bar-item>
+      <Link
+        href="/"
+        className={css.home}
+        data-clear-bar-item
+        onNavigate={(e) => {
+          if (!goToTop()) return;
+          e.preventDefault();
+          if (location.pathname !== "/") history.pushState(null, "", "/");
+        }}
+      >
         {site.name}
       </Link>
       <div className={css.right} data-clear-bar-item>
         <nav aria-label="Main" className={css.nav}>
           {PAGES.map((p) => (
-            <Link key={p.href} href={p.href} data-always={p.always || undefined}>
+            <SectionLink key={p.to} to={p.to} data-always={p.always || undefined}>
               {p.label}
-            </Link>
+            </SectionLink>
           ))}
           <a href={site.resume} target="_blank" rel="noreferrer">
             Résumé

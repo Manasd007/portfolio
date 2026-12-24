@@ -2,12 +2,6 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { readGlyphs } from "./glyphs";
 import { inkReader, openPress, runPress } from "./press";
 
-/**
- * Draws a name the way an intaglio plate does: one field of ruled lines, fine across the
- * ground and swelling inside the letters. The letters are read from the real text in the
- * page, so what is drawn is always what is written there.
- */
-
 const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 size;
@@ -85,7 +79,6 @@ export function engrave(canvas: HTMLCanvasElement, host: HTMLElement) {
     gl.uniform1f(u.ground, parseFloat(style.getPropertyValue("--ground-print")) || 0);
   };
 
-  /** Red: the letters. Green: their raised edges. Blue: clear windows behind running text. */
   const cutPlate = (scale: number) => {
     const ctx = plate.getContext("2d");
     if (!ctx) return;
@@ -96,7 +89,6 @@ export function engrave(canvas: HTMLCanvasElement, host: HTMLElement) {
     ctx.fillRect(0, 0, plate.width, plate.height);
     ctx.globalCompositeOperation = "lighter";
 
-    // Only the shadow lands on the plate. Unlike ctx.filter, this blurs in every browser.
     const away = plate.width * 2;
     const soften = (color: string, blur: number, paint: () => void) => {
       ctx.save();

@@ -1,9 +1,3 @@
-/**
- * Two rules from Legally AI's voice service, carried over as they are:
- * voice/server/llm/transcript_repair.py and voice/server/pipeline/endpointing.py.
- */
-
-/** voice/server/config.py: vad_stop_secs and endpoint_extra_patience_s */
 export const PAUSE = 0.65;
 export const PATIENCE = 0.6;
 
@@ -54,7 +48,6 @@ const SWAPS: [RegExp, string][] = [
   [/\bspecific relief act\b/gi, "Specific Relief Act"],
   [/\blimitation act\b/gi, "Limitation Act"],
   [/\barbitration act\b/gi, "Arbitration Act"],
-  // voice/vocab/legal_terms.txt
   ...(
     [
       ["check bounce", "cheque bounce"],
@@ -90,7 +83,6 @@ const SWAPS: [RegExp, string][] = [
   ).map(([wrong, right]): [RegExp, string] => [new RegExp(`\\b${wrong}\\b`, "gi"), right]),
 ];
 
-/** "one thirty eight", "one three eight" and "one hundred and thirty eight" are all 138. */
 function toNumber(words: string) {
   const tokens = words.trim().toLowerCase().split(/\s+/).filter((t) => t && t !== "and");
   if (!tokens.length) return null;
@@ -140,7 +132,6 @@ const TAILS = new Set(
 );
 const NUMBER_WORDS = new Set([...Object.keys(UNITS).filter((w) => w !== "zero"), ...Object.keys(TENS), "hundred"]);
 
-/** Why the sentence sounds unfinished, or null. When it does, the voice service waits longer before replying. */
 export function unfinished(input: string): "comma" | "number" | { word: string } | null {
   const text = input.trim().toLowerCase();
   if (!text) return null;

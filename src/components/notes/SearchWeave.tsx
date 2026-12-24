@@ -8,15 +8,10 @@ import css from "./weave.module.css";
 const KEEP = 40;
 const YEARS = Array.from({ length: 10 }, (_, i) => 2015 + i);
 const COUNTS = [...LENGTHS].map((c) => parseInt(c, 36) / 35);
-/** backend/config.py: standing_min_analogues */
 const ENOUGH = 5;
 
 type Side = "brought" | "answered";
 
-/**
- * Every number a thread needs to find its way for one question. The first 40 threads are the search
- * by meaning, the next 40 the search by keyword.
- */
 function route(s: Search) {
   const from = [...s.meaning, ...s.keyword];
   const merged = Array<number>(KEEP * 2).fill(-1);
@@ -50,7 +45,6 @@ export function SearchWeave({ title }: { title: React.ReactNode }) {
     let rank = { x: 0, w: 1 };
     let columns: number[] = [];
 
-    // Two searches' worth of from, merged and kept, then one of end and reach.
     const [FROM, MERGED, KEPT, END, REACH, SIZE] = [0, 2, 4, 6, 7, 8].map((n) => n * KEEP);
     const now = new Float32Array(SIZE);
     const goal = new Float32Array(SIZE);
@@ -107,7 +101,6 @@ export function SearchWeave({ title }: { title: React.ReactNode }) {
           }
         }
 
-        // Every judgment, hanging from the top edge. A longer line is a longer judgment.
         const fringe = bars.searches.top * 0.34;
         const step = w < 700 ? 3 : 4;
         ctx.fillStyle = ink("--line");
@@ -134,7 +127,6 @@ export function SearchWeave({ title }: { title: React.ReactNode }) {
           ctx.lineWidth = on ? width + 1 : width;
           ctx.globalAlpha = column < 0 || on ? 1 : 0.3;
         };
-        // Drops from one level to the next, stopping short when the thread isn't kept.
         const drop = (x0: number, y0: number, x1: number, y1: number, reach: number) => {
           if (reach < 0.01) return;
           const mid = (y0 + y1) / 2;

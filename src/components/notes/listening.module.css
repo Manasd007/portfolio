@@ -45,7 +45,6 @@
 }
 .own input:focus-visible { outline-offset: 6px; }
 
-/* The stop and the scale of a second are repeated in Listening.tsx, which draws the lines. */
 .band {
   --stop: 60cqw;
   --second: 18.5cqw;

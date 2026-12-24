@@ -1,12 +1,6 @@
 import { prefersReducedMotion } from "@/lib/motion";
 import { inkReader, openPress, runPress } from "./press";
 
-/**
- * A portrait in ruled lines, the way a banknote plate is cut. The lines run on a slant across
- * the whole sheet, bend over the form of the head, and swell where the face is dark. They keep
- * travelling while the face holds still.
- */
-
 const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 size, hand, turn;
@@ -31,13 +25,11 @@ const vec2 ALONG = vec2(.82, -.57);
 void main() {
   vec2 p = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr;
 
-  // What stands out moves with the turn, what sits back moves against it.
   vec2 q = p;
   for (int i = 0; i < 4; i++) q = p - turn * (relief((q - figure.xy) / figure.zw) - .35);
   vec2 uv = (q - figure.xy) / figure.zw;
   float who = person(uv) * mix(1., smoothstep(1., .8, uv.y), foot);
 
-  // The cursor pushes the lines aside. No rings: they read as a target when they land on a face.
   float far = length(p - hand);
   float near = press * exp(-far * far / 24000.);
 
@@ -56,7 +48,6 @@ void main() {
   vec2 off = max(max(words.xy - p, p - words.zw), 0.);
   duty *= smoothstep(0., 84., length(off)) * smoothstep(-20., 150., p.y);
 
-  // Each line is cut in one stroke, alternately from either side, and each sets off when it likes.
   float line = floor(f);
   float way = (dot(p, ALONG) + .57 * size.y) / (.82 * size.x + .57 * size.y);
   way = mix(way, 1. - way, mod(line, 2.));
@@ -65,7 +56,6 @@ void main() {
 
   float cover = smoothstep(duty + soft, duty - soft, x) * min(1., duty / .05) * cut;
 
-  // Colour belongs to the ground. The face is printed in one ink.
   float side = p.x / size.x;
   vec3 ground = mix(iris[0], iris[1], smoothstep(.02, .42, side));
   ground = mix(ground, iris[2], smoothstep(.40, .82, side));
@@ -73,7 +63,6 @@ void main() {
   gl_FragColor = vec4(mix(paper, mix(ground, face, who), cover * mix(.62, 1., who)), 1.);
 }`;
 
-/** Where the tip of the nose is on the plate, as printed by scripts/portrait.py. */
 const NOSE = { x: 0.4799, y: 0.5442 };
 const DRAW_SECONDS = 2.6;
 const LINES_PER_SECOND = 0.3;
@@ -113,7 +102,6 @@ export function engravePortrait(canvas: HTMLCanvasElement, { figure, words, plat
     gl.uniform3fv(u.iris, ["--iris-1", "--iris-2", "--iris-3"].flatMap((t) => rgb(style, t)));
     gl.uniform3fv(u.paper, ground);
     gl.uniform3fv(u.ink, rgb(style, "--fg"));
-    // On a dark sheet the ink is light, so it has to print the highlights instead.
     gl.uniform1f(u.night, ground[1] < 0.5 ? 1 : 0);
   };
 
@@ -154,7 +142,6 @@ export function engravePortrait(canvas: HTMLCanvasElement, { figure, words, plat
     time += dt;
     if (drawing) progress = Math.min(1, progress + Math.min(passed, 0.5) / DRAW_SECONDS);
 
-    // Scrolling feeds the lines through faster, like paper through a press.
     wind += dt * LINES_PER_SECOND + Math.min(Math.abs(window.scrollY - scrolled), 200) * 0.0035;
     scrolled = window.scrollY;
 
@@ -199,7 +186,6 @@ export function engravePortrait(canvas: HTMLCanvasElement, { figure, words, plat
       paint();
     },
   });
-  // The cutting waits until there is someone to watch it.
   const arrived = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;

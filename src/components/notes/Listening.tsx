@@ -6,14 +6,12 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { PATIENCE, PAUSE, repair, unfinished } from "./hinglish";
 import css from "./listening.module.css";
 
-/** The first three are from the voice service's own tests and notes. */
 const LINES = [
   { heard: "mujhe anticipatory bell chahiye", gloss: "I need anticipatory bail" },
   { heard: "section one thirty eight ka case hai", gloss: "It’s a Section 138 case" },
   { heard: "section one thirty", gloss: "Not finished yet" },
   { heard: "makaan malik deposit wapas nahi de raha kyunki", gloss: "The landlord won’t return my deposit because" },
 ];
-/** What the voice service says while it searches: voice/server/llm/languages.py */
 const REPLY = "achha samajh gaya ek second";
 
 const ROWS = 15;
@@ -21,7 +19,6 @@ const REPLY_SECONDS = 2.4;
 
 type Word = { from: number; to: number; seed: number };
 
-/** Lays the words out in time, at about the speed people talk. */
 function speak(text: string): { words: Word[]; seconds: number } {
   let at = 0;
   const words = text.split(/\s+/).filter(Boolean).map((w) => {
@@ -114,7 +111,6 @@ export function Listening({ title }: { title: React.ReactNode }) {
     setHeard(text);
     const speech = speak(text.trim());
     const longer = unfinished(repair(text));
-    // Played in real time, so the difference between the two pauses can be felt.
     const clock = play && !prefersReducedMotion() ? -Math.min(speech.seconds, 3.3) : Infinity;
     model.current = { speech, wait: PAUSE + (longer ? PATIENCE : 0), clock };
     redraw.current();
@@ -183,7 +179,6 @@ export function Listening({ title }: { title: React.ReactNode }) {
   );
 }
 
-/** Underlines the words that were corrected. */
 function Changes({ from, to }: { from: string; to: string }) {
   const parts = useMemo(() => {
     const a = from.trim().split(/\s+/);

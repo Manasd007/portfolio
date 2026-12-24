@@ -5,7 +5,6 @@ import Image from "next/image";
 import { engravePortrait } from "./ruling";
 import css from "./portrait.module.css";
 
-/** For browsers that can't run the engraver. CSS shows the one that suits the light. */
 const Still = () => (
   <>
     {["day", "uv"].map((light) => (
@@ -22,12 +21,12 @@ const Still = () => (
   </>
 );
 
-/** A sheet with an engraved portrait. The words sit in a clear window beside it. */
 export function Portrait({ label, children }: { label: string; children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const figure = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const portrait = useRef<ReturnType<typeof engravePortrait>>(null);
+  const [turns, setTurns] = useState(0);
   const [state, setState] = useState<"waiting" | "live" | "still">("waiting");
 
   useEffect(() => {
@@ -63,14 +62,20 @@ export function Portrait({ label, children }: { label: string; children: ReactNo
         </div>
         <div ref={words} className={css.words}>
           {children}
-          <p className={css.note}>
-            <span>This portrait is made entirely of lines.</span>
-            {state === "live" && (
-              <button type="button" className={`link ${css.again}`} onClick={() => portrait.current?.again()}>
-                Draw it again
-              </button>
-            )}
-          </p>
+          <button
+            type="button"
+            className={css.again}
+            aria-label="Draw the portrait again"
+            title="Draw the portrait again"
+            onClick={() => {
+              portrait.current?.again();
+              setTurns(turns + 1);
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden style={{ rotate: `${turns * 360}deg` }}>
+              <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>

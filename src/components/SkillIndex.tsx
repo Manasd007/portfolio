@@ -13,7 +13,6 @@ const PLACES: { id: Proof; name: string }[] = [
 const nameOf = (id: Proof) => PLACES.find((p) => p.id === id)!.name;
 const count = (id: Proof) => skills.flatMap((g) => g.items).filter((s) => s.proof.includes(id)).length;
 
-/** Skills, with the work each one was used in. */
 export function SkillIndex() {
   const [place, setPlace] = useState<Proof | null>(null);
 

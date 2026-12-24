@@ -51,7 +51,6 @@ export function Experience() {
   );
 }
 
-/** One stroke per record, filled a column at a time so the first few read as a block. */
 function Ticks({ columns, rows, className }: { columns: number; rows: number; className: string }) {
   const stroke = (i: number) => `M${Math.floor(i / rows) * 10 + 2} ${(i % rows) * 10 + 9}l5-8`;
   const path = (from: number, to: number) =>

@@ -1,6 +1,5 @@
 type Ring = { inner: number; outer: number; petals: number };
 
-/** One pass of the lathe: a wave wrapped around a circle, repeated at stepped phases. */
 export function cutRing(
   ctx: CanvasRenderingContext2D,
   radius: number,

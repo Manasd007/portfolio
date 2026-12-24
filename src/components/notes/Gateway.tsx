@@ -32,7 +32,6 @@ export function Gateway() {
   const portRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const breakers = useRef(newBreakers());
   const clock = useRef(0);
-  /** Requests sent straight to the provider just touched, so its breaker reacts within seconds. */
   const aimed = useRef<number[]>([]);
   const [tally, setTally] = useState(START);
   const [status, setStatus] = useState<string[]>(() => PROVIDERS.map(() => "online"));

@@ -1,8 +1,6 @@
 import { watchLamp } from "@/lib/lamp";
 import { prefersReducedMotion } from "@/lib/motion";
 
-/** What every engraved sheet needs: one shader over the whole canvas, inks, and a clock. */
-
 const VERTEX = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 const MAX_PIXELS = 5.5e6;
 
@@ -39,7 +37,6 @@ export function openPress(canvas: HTMLCanvasElement, fragment: string) {
     gl,
     at: (name: string) => gl.getUniformLocation(program, name),
     print: () => gl.drawArrays(gl.TRIANGLES, 0, 3),
-    /** Matches the drawing buffer to the canvas. Returns null while it has no size. */
     fit: () => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -54,7 +51,6 @@ export function openPress(canvas: HTMLCanvasElement, fragment: string) {
   };
 }
 
-/** Reads colour tokens as the 0 to 1 values a shader wants. */
 export function inkReader() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
@@ -69,12 +65,10 @@ export function inkReader() {
 
 type Run = {
   resize: () => void;
-  /** dt is smoothed for motion. passed is the real time since the last frame. */
   frame: (dt: number, passed: number) => void;
   relight: () => void;
 };
 
-/** Runs frames only while the canvas can be seen, and none at all under reduced motion. */
 export function runPress(canvas: HTMLCanvasElement, { resize, frame, relight }: Run) {
   const reduce = prefersReducedMotion();
   let last = 0;

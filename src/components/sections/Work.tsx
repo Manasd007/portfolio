@@ -51,14 +51,6 @@ export function Work() {
         </div>
       </Sheet>
 
-      <Sheet project={finsight}>
-        <div className={`${css.head} shell`}>
-          <h3 className="wide-title">{finsight.name}</h3>
-          <Words project={finsight} />
-        </div>
-        <FigureCheck />
-      </Sheet>
-
       <Sheet project={waypoint} flush>
         <DayPlan>
           <h3 className="wide-title">{waypoint.name}</h3>
@@ -66,6 +58,14 @@ export function Work() {
             <Words project={waypoint} />
           </div>
         </DayPlan>
+      </Sheet>
+
+      <Sheet project={finsight}>
+        <div className={`${css.head} shell`}>
+          <h3 className="wide-title">{finsight.name}</h3>
+          <Words project={finsight} />
+        </div>
+        <FigureCheck />
       </Sheet>
     </div>
   );

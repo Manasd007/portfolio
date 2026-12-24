@@ -4,19 +4,15 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { engrave } from "./engraver";
 import css from "./engraved.module.css";
 
-/** Blank space to the left of each capital, in ems, so the ink starts on the text margin. */
 const BEARING: Record<string, number> = { M: 0.047, D: 0.063, C: 0.031, L: 0.063, F: 0.063, W: 0.016, "4": 0.031 };
 
 type Props = {
   tone: string;
   id?: string;
-  /** The name, one entry per printed line. */
   lines?: string[];
-  /** Width of the longest line's ink in ems, so the name fills the sheet at any size. */
   ems?: number;
   as?: "h1" | "p";
   className?: string;
-  /** Painted over the engraving and behind the words. */
   over?: ReactNode;
   children: ReactNode;
   label?: string;

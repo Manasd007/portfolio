@@ -1,6 +1,5 @@
 export type Glyph = { char: string; x: number; y: number };
 
-/** Sets ctx.font to match an element and returns where each of its letters sits on the page. */
 export function readGlyphs(ctx: CanvasRenderingContext2D, line: HTMLElement, origin: DOMRect, scale = 1): Glyph[] {
   const node = line.firstChild;
   if (!node?.textContent) return [];
