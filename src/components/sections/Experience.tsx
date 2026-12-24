@@ -1,69 +1,69 @@
-import { experience as job } from "@/data/experience";
-import { Rising } from "@/components/engraving/Rising";
-import { Microprint } from "@/components/engraving/Microprint";
-import css from "./experience.module.css";
+import { experience } from "@/data/experience";
+import { SectionLabel } from "@/components/SectionLabel";
 
-const { before, after } = job.catalogue;
+const format = (n: number) => n.toLocaleString("en-US");
 
 export function Experience() {
   return (
-    <section id="experience" data-tone="paper" className={css.section} aria-labelledby="experience-title">
-      <div className={`${css.head} shell`}>
-        <h2 id="experience-title" className="wide-title">
-          {job.company}
-        </h2>
-        <p className="head-2">
-          {job.role.replace("Full-Stack", "Full\u2011Stack")}
-          <span className="soft">
-            <br />
-            {job.focus}, {job.location}. {job.period}.
-          </span>
-        </p>
+    <section id="experience" className="relative py-[10vh]" aria-label="Experience">
+      <div className="shell flex items-end border-b border-[color:var(--line)] pb-6">
+        <SectionLabel as="h2">Experience</SectionLabel>
       </div>
 
-      <figure className={`${css.plate} shell`}>
-        <Ticks columns={74} rows={13} className={css.wide} />
-        <Ticks columns={37} rows={26} className={css.tall} />
-        <figcaption className={css.caption}>
-          <p>
-            <Rising className={css.before}>{String(before)}</Rising>
-            <span>records in the dataset when I joined</span>
-          </p>
-          <p>
-            <Rising className={css.after}>{String(after)}</Rising>
-            <span>with the crawler I built. Each mark is one record.</span>
-          </p>
-        </figcaption>
-      </figure>
+      {experience.map((e) => (
+        <article key={e.company} className="border-b border-[color:var(--line)] last:border-b-0">
+          <div className="shell py-12 md:py-16">
+            <div className="grid grid-cols-12 items-end gap-y-6">
+              <div className="col-span-12 md:col-span-8">
+                <p className="mono-label mb-4">
+                  {e.period}, {e.location}
+                </p>
+                <h3 className="display-lg">{e.company}</h3>
+                <p className="mt-4 text-[color:var(--muted)]">
+                  {e.role}, {e.focus}
+                </p>
+              </div>
+              {e.current && (
+                <p className="mono-label col-span-12 text-[color:var(--accent)] md:col-span-4 md:text-right">
+                  Current role
+                </p>
+              )}
+            </div>
 
-      <div className="shell">
-        <Microprint from={300} />
-        <ul className={css.points}>
-          {job.points.map((p) => (
-            <li key={p.lead}>
-              <h3 className="head-3">{p.lead}</h3>
-              <p>{p.body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+            <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-[color:var(--line)] pt-8 md:grid-cols-4 md:divide-x md:divide-[color:var(--line)]">
+              {e.metrics.map((m) => (
+                <div key={m.label} className="flex flex-col pr-5 md:px-6 md:first:pl-0">
+                  <dt className="order-2 mt-4 text-[0.95rem] font-medium">{m.label}</dt>
+                  <dd
+                    className="order-1 font-display leading-[0.9] tracking-[-0.02em] text-[clamp(2.75rem,5.5vw,4.5rem)]"
+                    style={m.accent ? { color: "var(--accent)" } : undefined}
+                  >
+                    {m.prefix}
+                    {format(m.value)}
+                    {m.suffix}
+                  </dd>
+                  {m.sub && (
+                    <dd className="order-3 mt-1.5 font-mono text-[0.75rem] text-[color:var(--muted)]">
+                      {m.sub}
+                    </dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+
+            <ul className="mt-12 grid gap-x-12 gap-y-6 md:grid-cols-2">
+              {e.points.map((pt) => (
+                <li key={pt.lead} className="max-w-[54ch]">
+                  <h4 className="font-display text-[1.1rem] font-semibold leading-snug tracking-[-0.01em]">
+                    {pt.lead}
+                  </h4>
+                  <p className="mt-2 text-[0.95rem] text-[color:var(--muted)]">{pt.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
     </section>
-  );
-}
-
-function Ticks({ columns, rows, className }: { columns: number; rows: number; className: string }) {
-  const stroke = (i: number) => `M${Math.floor(i / rows) * 10 + 2} ${(i % rows) * 10 + 9}l5-8`;
-  const path = (from: number, to: number) =>
-    Array.from({ length: to - from }, (_, i) => stroke(from + i)).join("");
-  return (
-    <svg
-      viewBox={`0 0 ${columns * 10} ${rows * 10}`}
-      className={`${css.ticks} ${className}`}
-      role="img"
-      aria-label={`${after} marks, one for each record, with the first ${before} highlighted`}
-    >
-      <path d={path(before, after)} className={css.added} />
-      <path d={path(0, before)} className={css.first} />
-    </svg>
   );
 }

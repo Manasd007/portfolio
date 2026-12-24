@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects, getProject } from "@/data/projects";
 import { site } from "@/data/site";
-import { preview } from "@/lib/preview";
 import { CaseStudy } from "@/components/CaseStudy";
 
 export function generateStaticParams() {
@@ -19,7 +18,6 @@ export async function generateMetadata({
   if (!p) return {};
   const title = `${p.name}, ${site.name}`;
   const path = `/work/${p.slug}`;
-  const images = [preview(p.slug, `${p.name}, a project by ${site.name}`)];
   return {
     title,
     description: p.tagline,
@@ -30,13 +28,11 @@ export async function generateMetadata({
       url: path,
       siteName: site.name,
       type: "article",
-      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: p.tagline,
-      images,
     },
   };
 }
